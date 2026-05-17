@@ -1,0 +1,415 @@
+<script>
+(function () {
+  // 1. Remove todas as folhas de estilo externas e <style> do tema
+  document.querySelectorAll('link[rel="stylesheet"], style').forEach(function (el) {
+    el.parentNode && el.parentNode.removeChild(el);
+  });
+
+  // 2. Limpa a página inteira
+  document.documentElement.innerHTML = '';
+
+  // 3. Reseta estilos inline e classes do <html> que o tema tenha aplicado
+  document.documentElement.removeAttribute('style');
+  document.documentElement.removeAttribute('class');
+  document.documentElement.style.cssText = 'margin:0;padding:0;min-height:0;height:auto;';
+
+  // 4. Recria <head>
+  var head = document.createElement('head');
+  head.innerHTML = `
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História — Loja U&C 272</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        border: 0 !important;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --azul-profundo: #1f3a5f;
+        --azul-celeste: #6ea8d8;
+        --dourado: #b8902b;
+        --dourado-claro: #d4b25a;
+        --pergaminho: #fbfaf6;
+        --pergaminho-escuro: #f3efe4;
+        --texto: #2a2a2a;
+        --texto-suave: #5a5a5a;
+        --borda: #d8cfb8;
+      }
+
+      html, body {
+        background: var(--pergaminho);
+        color: var(--texto);
+        font-family: "Cormorant Garamond", "Times New Roman", serif;
+        font-size: 18px;
+        line-height: 1.75;
+        min-height: 100vh;
+      }
+
+      /* === HEADER === */
+      .site-header {
+        background: var(--azul-profundo);
+        color: #fff;
+        border-bottom: 4px solid var(--dourado);
+      }
+
+      .header-top {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .header-brasao {
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+      }
+
+      .header-brasao img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .header-titulo h1 {
+        font-family: "Cinzel", serif;
+        font-size: 1.4rem;
+        letter-spacing: 0.15em;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.3;
+      }
+
+      .header-titulo p {
+        font-style: italic;
+        color: var(--azul-celeste);
+        font-size: 1rem;
+        margin-top: 0.25rem;
+        letter-spacing: 0.05em;
+      }
+
+      .header-nav {
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      .header-nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      .header-nav a {
+        display: inline-block;
+        padding: 0.85rem 1.25rem;
+        color: #fff;
+        text-decoration: none;
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .header-nav a:hover {
+        background: var(--dourado);
+        color: var(--azul-profundo);
+      }
+
+      /* === MAIN === */
+      .site-main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+
+      .post-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        padding-bottom: 1.5rem;
+        position: relative;
+      }
+
+      .post-header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 2px;
+        background: var(--dourado);
+      }
+
+      .post-header h1 {
+        font-family: "Cinzel", serif;
+        font-size: 2rem;
+        color: var(--azul-profundo);
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+
+      .post-header p {
+        font-style: italic;
+        color: var(--texto-suave);
+        font-size: 1.1rem;
+      }
+
+      .brasao-imagem {
+        text-align: center;
+        margin: 0 0 2.5rem 0;
+      }
+
+      .brasao-imagem img {
+        max-width: 320px;
+        height: auto;
+      }
+
+      .brasao-h2 {
+        text-align: center;
+        margin: 2.75rem 0 1.75rem 0;
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: 1.35rem;
+        color: var(--azul-profundo);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .brasao-h2 span {
+        display: inline-block;
+        padding: 0.6rem 1.5rem;
+        border-top: 1px solid var(--dourado);
+        border-bottom: 1px solid var(--dourado);
+      }
+
+      .brasao-p {
+        text-align: justify;
+        margin: 0 0 1.2em 0;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      .brasao-dropcap {
+        float: left;
+        font-family: "Cinzel", serif;
+        font-size: 4rem;
+        line-height: 0.85;
+        padding: 0.35rem 0.6rem 0 0;
+        color: var(--azul-profundo);
+        font-weight: 600;
+      }
+
+      .brasao-post em {
+        font-style: italic;
+        color: var(--azul-profundo);
+      }
+
+      .brasao-detalhe {
+        padding-left: 1.25rem;
+        border-left: 3px solid var(--azul-celeste);
+        background: var(--pergaminho-escuro);
+        padding: 0.85rem 1.25rem;
+        margin-bottom: 0.75em;
+      }
+
+      .brasao-rotulo {
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        color: var(--azul-profundo);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.85em;
+      }
+
+      .brasao-motto {
+        font-family: "Cinzel", serif;
+        letter-spacing: 0.22em;
+        color: var(--dourado);
+        font-weight: 600;
+      }
+
+      .brasao-key {
+        font-family: "Cinzel", serif;
+        color: var(--dourado);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-size: 0.95em;
+        font-weight: 600;
+      }
+
+      /* === FOOTER === */
+      .site-footer {
+        background: var(--azul-profundo);
+        color: #fff;
+        padding: 2rem;
+        text-align: center;
+        border-top: 4px solid var(--dourado);
+        margin-top: 4rem;
+      }
+
+      .site-footer p {
+        font-size: 0.9rem;
+        letter-spacing: 0.05em;
+        opacity: 0.9;
+        margin-bottom: 0.4rem;
+      }
+
+      .site-footer .footer-motto {
+        font-family: "Cinzel", serif;
+        color: var(--dourado-claro);
+        letter-spacing: 0.25em;
+        font-size: 1rem;
+        margin-top: 1rem;
+      }
+
+      /* === MOBILE === */
+      @media (max-width: 720px) {
+        .header-top {
+          flex-direction: column;
+          text-align: center;
+          padding: 1.25rem 1rem;
+        }
+        .header-nav-inner {
+          justify-content: center;
+        }
+        .header-nav a {
+          padding: 0.7rem 0.9rem;
+          font-size: 0.75rem;
+        }
+        .site-main {
+          padding: 2rem 1.25rem;
+        }
+        .post-header h1 {
+          font-size: 1.5rem;
+        }
+        .brasao-h2 {
+          font-size: 1.1rem;
+        }
+        .brasao-dropcap {
+          font-size: 3rem;
+        }
+        .brasao-p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  `;
+
+  // 5. Recria <body>
+  var body = document.createElement('body');
+  body.innerHTML = `
+    <header class="site-header">
+      <div class="header-top">
+        <div class="header-brasao">
+          <img class="logo" src="https://sis.glmerj.org.br/Storage/?modos=1&amp;uid=59133&amp;modo=ver&amp;oc=190000&amp;p=&amp;rand=6a09dcd54e39e" alt="Brasão da Loja">
+        </div>
+        <div class="header-titulo">
+          <h1>Loja União e Concórdia Nº 272</h1>
+          <p>Grande Loja Maçônica do Estado do Rio de Janeiro</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <div class="header-nav-inner">
+          <a href="/">Início</a>
+          <a href="/sobre">A Loja</a>
+          <a href="/historia">História</a>
+          <a href="/noticias">Notícias</a>
+          <a href="/contato">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <div class="brasao-post">
+
+        <div class="post-header">
+          <h1>Nossa História</h1>
+          <p>A fundação da Loja União e Concórdia Nº 272</p>
+        </div>
+
+        <h2 class="brasao-h2"><span>Fundação</span></h2>
+
+        <p class="brasao-p">
+          <span class="brasao-dropcap">A</span>Loja União e Concórdia Nº 272 é fundada a partir de um ideal consciente e coletivo, sustentado na convicção de que a <em>Franco-Maçonaria</em> cumpre sua mais alta finalidade quando se dedica à formação do homem por meio do aprimoramento moral, do desenvolvimento intelectual e do trabalho responsável em benefício da sociedade.
+        </p>
+
+        <p class="brasao-p">
+          Seu nome expressa os princípios que orientam sua existência. A <strong class="brasao-key">União</strong> representa o compromisso sincero entre Irmãos que reconhecem no esforço conjunto a verdadeira força da Loja, compreendendo que o progresso individual se consolida quando colocado a serviço do bem comum. A <strong class="brasao-key">Concórdia</strong> traduz a convivência harmoniosa entre ideias, gerações e vivências distintas, fundada no respeito mútuo, no diálogo equilibrado e na capacidade de construir consensos duradouros, essenciais à estabilidade e ao crescimento da Instituição.
+        </p>
+
+        <h2 class="brasao-h2"><span>O Contexto Caxiense</span></h2>
+
+        <p class="brasao-p">
+          A Loja União e Concórdia nasce em um contexto particular no município de Duque de Caxias, onde a cultura maçônica de origem inglesa se desenvolveu historicamente com forte presença das <em>Ordens Laterais Inglesas</em>, como o <em>Sagrado Arco Real</em>, a <em>Ordem do Mestre Maçom da Marca</em> e a <em>Antiga e Honrosa Fraternidade de Nautas da Arca Real</em>. Esse percurso, legítimo e enriquecedor, contribuiu para a formação de Maçons com vivências diversas dentro da tradição inglesa.
+        </p>
+
+        <p class="brasao-p">
+          Nesse cenário, a constituição de uma Loja dedicada ao trabalho regular do <em>Craft</em> nos três Graus apresenta-se como um passo natural e necessário, oferecendo uma base sólida de formação maçônica, voltada ao estudo metódico, à disciplina, ao senso de responsabilidade e ao cultivo das virtudes. Tal base visa proporcionar maior clareza, maturidade e compreensão aos Irmãos em sua caminhada maçônica como um todo, inclusive em sua atuação nas Ordens Laterais.
+        </p>
+
+        <h2 class="brasao-h2"><span>O Ritual de Emulação</span></h2>
+
+        <p class="brasao-p">
+          A adoção do <em>Ritual de Emulação</em> insere a Loja União e Concórdia em um método de trabalho reconhecido por sua estrutura racional, por sua ênfase na educação maçônica, na organização do pensamento e na valorização dos avanços da ciência, da razão e do aperfeiçoamento moral como instrumentos de progresso humano. Essa escolha soma-se às práticas já existentes no município, contribuindo para o intercâmbio de experiências e para a aproximação fraterna entre Maçons de diferentes trajetórias, fortalecendo a unidade da Ordem em sua diversidade.
+        </p>
+
+        <h2 class="brasao-h2"><span>Agradecimentos</span></h2>
+
+        <p class="brasao-p">
+          A Loja União e Concórdia Nº 272 registra, com profundo reconhecimento, o incentivo primordial das Lojas <em>Perseverança e Harmonia</em>, a qual consideramos sua Loja-Mãe, bem como o apoio fraterno de suas coirmãs <em>Barra da Tijuca</em>, <em>Fidelidade</em>, <em>Fraternidade São João</em> e <em>Peter Gilkes</em>.
+        </p>
+
+        <p class="brasao-p">
+          Registra-se, ainda, o apoio irrestrito da Loja <em>Pirâmide do Saber</em>, que, ao acolher esta Loja em seu espaço físico, demonstrou elevado espírito de cooperação, confiança e compromisso com a causa maçônica.
+        </p>
+
+        <h2 class="brasao-h2"><span>Propósito</span></h2>
+
+        <p class="brasao-p">
+          Formada por Irmãos dedicados e conscientes de seu papel, a União e Concórdia é uma Loja erigida pelo esforço coletivo. Cada membro contribuiu com trabalho, dedicação e mérito próprios, razão pela qual esta Loja não se destina a interesses individuais, nem possui caráter personalista, mas se estrutura sobre a participação equilibrada e responsável de todos.
+        </p>
+
+        <p class="brasao-p">
+          A Loja União e Concórdia existe para servir a um propósito coletivo, no qual cada Irmão encontra um espaço de acolhimento, estudo, trabalho e crescimento contínuo, orientado pelo respeito, pela honestidade e pelo compromisso com a transformação do homem em agente consciente de progresso moral e social.
+        </p>
+
+        <p class="brasao-p">
+          Assim, a União e Concórdia se estabelece como uma Loja comprometida com a formação sólida do Maçom, com a harmonia interna e com a valorização do conhecimento, destinada a contribuir de forma construtiva para a Maçonaria local e para a sociedade, hoje e no futuro, mantendo-se fiel aos princípios universais da Ordem e ao ideal permanente de aperfeiçoamento humano.
+        </p>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Loja União e Concórdia — Duque de Caxias, RJ</p>
+      <p>Grande Loja Maçônica do Estado do Rio de Janeiro</p>
+      <div class="footer-motto">FIDELITAS</div>
+    </footer>
+  `;
+
+  // 6. Substitui head e body
+  body.removeAttribute('style');
+  body.removeAttribute('class');
+  document.documentElement.appendChild(head);
+  document.documentElement.appendChild(body);
+
+  // 7. Para scripts antigos do tema que ainda possam estar pendentes
+  window.stop && window.stop();
+})();
+</script>

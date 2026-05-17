@@ -1,0 +1,552 @@
+<script>
+(function () {
+  // 1. Remove todas as folhas de estilo externas e <style> do tema
+  document.querySelectorAll('link[rel="stylesheet"], style').forEach(function (el) {
+    el.parentNode && el.parentNode.removeChild(el);
+  });
+
+  // 2. Limpa a página inteira
+  document.documentElement.innerHTML = '';
+
+  // 3. Reseta estilos inline e classes do <html>
+  document.documentElement.removeAttribute('style');
+  document.documentElement.removeAttribute('class');
+  document.documentElement.style.cssText = 'margin:0;padding:0;min-height:0;height:auto;';
+
+  // 4. Recria <head>
+  var head = document.createElement('head');
+  head.innerHTML = `
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja União e Concórdia Nº 272</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        border: 0 !important;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --azul-profundo: #1f3a5f;
+        --azul-celeste: #6ea8d8;
+        --dourado: #b8902b;
+        --dourado-claro: #d4b25a;
+        --pergaminho: #fbfaf6;
+        --pergaminho-escuro: #f3efe4;
+        --texto: #2a2a2a;
+        --texto-suave: #5a5a5a;
+        --borda: #d8cfb8;
+      }
+
+      html, body {
+        background: var(--pergaminho);
+        color: var(--texto);
+        font-family: "Cormorant Garamond", "Times New Roman", serif;
+        font-size: 18px;
+        line-height: 1.75;
+        min-height: 100vh;
+      }
+
+      /* === HEADER === */
+      .site-header {
+        background: var(--azul-profundo);
+        color: #fff;
+        border-bottom: 4px solid var(--dourado);
+      }
+
+      .header-top {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .header-brasao {
+        width: 80px;
+        height: 80px;
+        flex-shrink: 0;
+      }
+
+      .header-brasao img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .header-titulo h1 {
+        font-family: "Cinzel", serif;
+        font-size: 1.4rem;
+        letter-spacing: 0.15em;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.3;
+      }
+
+      .header-titulo p {
+        font-style: italic;
+        color: var(--azul-celeste);
+        font-size: 1rem;
+        margin-top: 0.25rem;
+        letter-spacing: 0.05em;
+      }
+
+      .header-nav {
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      .header-nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      .header-nav a {
+        display: inline-block;
+        padding: 0.85rem 1.25rem;
+        color: #fff;
+        text-decoration: none;
+        font-family: "Cinzel", serif;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .header-nav a:hover {
+        background: var(--dourado);
+        color: var(--azul-profundo);
+      }
+
+      /* === HERO === */
+      .hero {
+        background: linear-gradient(rgba(31, 58, 95, 0.85), rgba(31, 58, 95, 0.95)), var(--azul-profundo);
+        color: #fff;
+        padding: 4rem 2rem;
+        text-align: center;
+      }
+
+      .hero-inner {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .hero h2 {
+        font-family: "Cinzel", serif;
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        color: #fff;
+      }
+
+      .hero .hero-subtitle {
+        font-style: italic;
+        font-size: 1.25rem;
+        color: var(--azul-celeste);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .hero .hero-motto {
+        font-family: "Cinzel", serif;
+        color: var(--dourado-claro);
+        letter-spacing: 0.3em;
+        font-size: 1.1rem;
+        padding: 0.6rem 1.5rem;
+        display: inline-block;
+        border-top: 1px solid var(--dourado);
+        border-bottom: 1px solid var(--dourado);
+      }
+
+      /* === MAIN === */
+      .site-main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+      }
+
+      .secao {
+        margin-bottom: 4rem;
+      }
+
+      .secao-titulo {
+        text-align: center;
+        margin-bottom: 2.5rem;
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        font-size: 1.6rem;
+        color: var(--azul-profundo);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .secao-titulo span {
+        display: inline-block;
+        padding: 0.6rem 1.75rem;
+        border-top: 1px solid var(--dourado);
+        border-bottom: 1px solid var(--dourado);
+      }
+
+      /* === NOTÍCIAS === */
+      .noticias-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .noticia-card {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-top: 3px solid var(--azul-celeste);
+        border-radius: 4px;
+        padding: 1.5rem;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform 0.2s, box-shadow 0.2s, border-top-color 0.2s;
+      }
+
+      .noticia-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(31, 58, 95, 0.12);
+        border-top-color: var(--dourado);
+      }
+
+      .noticia-data {
+        font-family: "Cinzel", serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--dourado);
+        margin-bottom: 0.75rem;
+      }
+
+      .noticia-titulo {
+        font-family: "Cinzel", serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--azul-profundo);
+        margin-bottom: 0.75rem;
+        line-height: 1.3;
+        letter-spacing: 0.03em;
+      }
+
+      .noticia-resumo {
+        font-size: 1rem;
+        color: var(--texto-suave);
+        line-height: 1.65;
+      }
+
+      .noticia-leia-mais {
+        display: inline-block;
+        margin-top: 1rem;
+        font-family: "Cinzel", serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--dourado);
+      }
+
+      /* === ONDE ESTAMOS === */
+      .onde-estamos {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 4px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      .onde-estamos-info {
+        padding: 2rem;
+      }
+
+      .onde-estamos-info h3 {
+        font-family: "Cinzel", serif;
+        color: var(--azul-profundo);
+        font-size: 1.1rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      .onde-estamos-info p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 0.8rem;
+      }
+
+      .onde-estamos-info em {
+        font-style: italic;
+        color: var(--azul-profundo);
+      }
+
+      .onde-estamos-mapa {
+        position: relative;
+        min-height: 320px;
+      }
+
+      .onde-estamos-mapa iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* === CONTATO === */
+      .contato {
+        background: var(--pergaminho-escuro);
+        border-left: 3px solid var(--azul-celeste);
+        padding: 2rem;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+
+      .contato-item {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .contato-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .contato-rotulo {
+        font-family: "Cinzel", serif;
+        font-weight: 600;
+        color: var(--azul-profundo);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.8rem;
+        min-width: 110px;
+        flex-shrink: 0;
+      }
+
+      .contato-valor {
+        font-size: 1.1rem;
+        color: var(--texto);
+      }
+
+      .contato-valor a {
+        color: var(--azul-profundo);
+        text-decoration: none;
+        border-bottom: 1px dotted var(--azul-celeste);
+        transition: color 0.2s, border-bottom-color 0.2s;
+      }
+
+      .contato-valor a:hover {
+        color: var(--dourado);
+        border-bottom-color: var(--dourado);
+      }
+
+      /* === FOOTER === */
+      .site-footer {
+        background: var(--azul-profundo);
+        color: #fff;
+        padding: 2rem;
+        text-align: center;
+        border-top: 4px solid var(--dourado);
+        margin-top: 4rem;
+      }
+
+      .site-footer p {
+        font-size: 0.9rem;
+        letter-spacing: 0.05em;
+        opacity: 0.9;
+        margin-bottom: 0.4rem;
+      }
+
+      .site-footer .footer-motto {
+        font-family: "Cinzel", serif;
+        color: var(--dourado-claro);
+        letter-spacing: 0.25em;
+        font-size: 1rem;
+        margin-top: 1rem;
+      }
+
+      /* === MOBILE === */
+      @media (max-width: 720px) {
+        .header-top {
+          flex-direction: column;
+          text-align: center;
+          padding: 1.25rem 1rem;
+        }
+        .header-nav-inner {
+          justify-content: center;
+        }
+        .header-nav a {
+          padding: 0.7rem 0.9rem;
+          font-size: 0.75rem;
+        }
+        .hero {
+          padding: 2.5rem 1.25rem;
+        }
+        .hero h2 {
+          font-size: 1.5rem;
+        }
+        .hero .hero-subtitle {
+          font-size: 1.05rem;
+        }
+        .site-main {
+          padding: 2rem 1.25rem;
+        }
+        .secao-titulo {
+          font-size: 1.25rem;
+        }
+        .onde-estamos {
+          grid-template-columns: 1fr;
+        }
+        .onde-estamos-mapa {
+          min-height: 280px;
+        }
+        .contato-item {
+          flex-direction: column;
+          gap: 0.25rem;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  `;
+
+  // 5. Recria <body>
+  var body = document.createElement('body');
+  body.innerHTML = `
+    <header class="site-header">
+      <div class="header-top">
+        <div class="header-brasao">
+          <img class="logo" src="https://sis.glmerj.org.br/Storage/?modos=1&amp;uid=59133&amp;modo=ver&amp;oc=190000&amp;p=&amp;rand=6a09dcd54e39e" alt="Brasão da Loja">
+        </div>
+        <div class="header-titulo">
+          <h1>Loja União e Concórdia Nº 272</h1>
+          <p>Grande Loja Maçônica do Estado do Rio de Janeiro</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <div class="header-nav-inner">
+          <a href="/">Início</a>
+          <a href="/sobre">A Loja</a>
+          <a href="/historia">História</a>
+          <a href="/noticias">Notícias</a>
+          <a href="/contato">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h2>União e Concórdia</h2>
+        <p class="hero-subtitle">Comprometida com a formação sólida do Maçom, com a harmonia interna e com a valorização do conhecimento.</p>
+        <div class="hero-motto">FIDELITAS</div>
+      </div>
+    </section>
+
+    <main class="site-main">
+
+      <section class="secao">
+        <h2 class="secao-titulo"><span>Notícias</span></h2>
+        <div class="noticias-grid">
+
+          <a href="/noticia/155" class="noticia-card">
+            <div class="noticia-data">Publicado recentemente</div>
+            <div class="noticia-titulo">Brasão da Loja</div>
+            <p class="noticia-resumo">Blasonamento e justificativas heráldicas do escudo que representa a Loja União e Concórdia Nº 272.</p>
+            <span class="noticia-leia-mais">Leia mais →</span>
+          </a>
+
+          <a href="#" class="noticia-card">
+            <div class="noticia-data">Publicado recentemente</div>
+            <div class="noticia-titulo">Nossa História</div>
+            <p class="noticia-resumo">A fundação da Loja, seus princípios e o contexto maçônico de Duque de Caxias que motivou sua criação.</p>
+            <span class="noticia-leia-mais">Leia mais →</span>
+          </a>
+
+          <a href="#" class="noticia-card">
+            <div class="noticia-data">Em breve</div>
+            <div class="noticia-titulo">Próximas Sessões</div>
+            <p class="noticia-resumo">Calendário das sessões ordinárias e magnas previstas para os próximos meses.</p>
+            <span class="noticia-leia-mais">Leia mais →</span>
+          </a>
+
+        </div>
+      </section>
+
+      <section class="secao">
+        <h2 class="secao-titulo"><span>Onde Estamos</span></h2>
+        <div class="onde-estamos">
+          <div class="onde-estamos-info">
+            <h3>Nossa Sede</h3>
+            <p>A Loja União e Concórdia reúne-se nas dependências da <em>Loja Pirâmide do Saber Nº 4291</em>, em Duque de Caxias — RJ.</p>
+            <p>Agradecemos à Loja Pirâmide do Saber pelo espírito de cooperação fraterna ao acolher nossos trabalhos em seu Oriente.</p>
+          </div>
+          <div class="onde-estamos-mapa">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d308.3003194644387!2d-43.32687499262088!3d-22.787136326575467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997acdaaefc56d%3A0xd26d3c1be6d6dd91!2sLOJA%20MA%C3%87%C3%94NICA%20PIR%C3%82MIDE%20DO%20SABER%204291!5e0!3m2!1spt-BR!2sbr!4v1779034126687!5m2!1spt-BR!2sbr"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa da localização da Loja">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <h2 class="secao-titulo"><span>Contato</span></h2>
+        <div class="contato">
+
+          <div class="contato-item">
+            <span class="contato-rotulo">E-mail</span>
+            <span class="contato-valor"><a href="mailto:contato@loja272.glmerj.org.br">contato@loja272.glmerj.org.br</a></span>
+          </div>
+
+          <div class="contato-item">
+            <span class="contato-rotulo">Endereço</span>
+            <span class="contato-valor">Duque de Caxias — Rio de Janeiro, RJ</span>
+          </div>
+
+          <div class="contato-item">
+            <span class="contato-rotulo">Jurisdição</span>
+            <span class="contato-valor">Grande Loja Maçônica do Estado do Rio de Janeiro</span>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Loja União e Concórdia — Duque de Caxias, RJ</p>
+      <p>Grande Loja Maçônica do Estado do Rio de Janeiro</p>
+      <div class="footer-motto">FIDELITAS</div>
+    </footer>
+  `;
+
+  // 6. Substitui head e body
+  body.removeAttribute('style');
+  body.removeAttribute('class');
+  document.documentElement.appendChild(head);
+  document.documentElement.appendChild(body);
+
+  // 7. Para scripts antigos do tema que ainda possam estar pendentes
+  window.stop && window.stop();
+})();
+</script>
